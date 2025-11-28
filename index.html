@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Irmikimm Barışalım mı? </title>
+<style>
+  body, html {margin:0;padding:0;height:100%;background:#fff;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+  .ekran {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(to bottom,#ffeef4,#ffffff)}
+  .metin {font-size:32px;color:#e91e63;margin-bottom:40px;text-align:center;padding:0 20px}
+  .kalp {font-size:40px;margin-bottom:20px;animation:kalp 1.5s infinite}
+  .butonlar {position:relative;height:100px;width:100%;max-width:400px}
+  button {
+    padding:16px 34px;font-size:24px;font-weight:bold;color:white;
+    border:none;border-radius:50px;cursor:pointer;position:absolute;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);transition:all .35s
+  }
+  #evet {
+    background:#00d26a;
+    left:50%;top:0;
+    transform:translateX(-120%);
+    z-index:100 !important   /* <<< BU SATIRI EKLEDİM */
+  }
+  #hayir {
+    background:#ff4757;
+    left:50%;top:0;
+    transform:translateX(20%);
+    z-index:10               /* Hayır her zaman altta kalıyor */
+  }
+  @keyframes kalp {0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+</style>
+</head>
+<body>
+
+<div class="ekran">
+  <div class="kalp">❤️</div>
+  <div class="metin" id="metin">Irmikimm, barışalım mı artık? 🥺</div>
+  <div class="butonlar">
+    <button id="evet">EVET 😍</button>
+    <button id="hayir">Hayır 😤</button>
+  </div>
+</div>
+
+<script>
+  const hayir = document.getElementById('hayir');
+  const evet = document.getElementById('evet');
+  const metin = document.getElementById('metin');
+  let sayac = 0;
+
+  const mesajlar = [
+    "Irmikimm, barışalım mı artık? 🥺",
+    "Lütfen ya Irmikimm nolur… 😭",
+    "Bir kere EVET de ya 🥺",
+    "Hayır tuşu çalışmıyor galiba 😁",
+    "AVUKATİMMM LÜTFEN!! 😡",
+    "Sensiz olmuyor aşkım… 💔",
+    "Özür dilerim her şey için ❤️",
+    "HAYIR DEMEK YOK ARTIK!!",
+    "Evet tuşu çok üzülüyor bak 😢",
+    "SON ŞANS, barışalım mı Irmikimm?",
+    "Zaten dayanamazsın biliyorum 🫶🏻💗"
+  ];
+
+  function kac() {
+    sayac++;
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 60;
+    const x = Math.cos(angle) * dist;
+    const y = Math.sin(angle) * dist;
+
+    hayir.style.transform = `translate(calc(-50% + \( {x}px), calc(-50% + \){y}px))`;
+
+    // Evet sadece büyüsün, yerinden kımıldamasın
+    evet.style.transform = `translateX(-120%) scale(${1 + sayac * 0.15})`;
+
+    if (sayac < mesajlar.length) metin.innerHTML = mesajlar[sayac];
+
+    if (sayac >= 9) {
+      hayir.style.display = "none";
+      metin.innerHTML = "Biliyordum dayanamazsın Irmikimm 😍<br><span style='font-size:48px'>BARIŞTIK!!! ❤️</span>";
+      evet.innerHTML = "SENİ ÇOK SEVİYORUM 💕";
+    }
+  }
+
+  hayir.onclick = kac;
+  hayir.ontouchstart = e => {e.preventDefault(); kac()};
+
+  evet.onclick = () => {
+    metin.innerHTML = "KARİMMM IRMIKİMMMM 🥰🥰🥰<br>Seni çok özledim aşkım 💋";
+    hayir.style.display = "none";
+    evet.innerHTML = "BARIŞTIK 💕";
+    evet.style.transform = "translateX(-120%) scale(2.5)";
+    document.body.style.background = "#ffeef4";
+
+    for(let i=0;i<60;i++){
+      setTimeout(()=>{ 
+        const k=document.createElement("div");
+        k.innerHTML=["❤️","💕","💖","💗","💞"][Math.random()*5|0];
+        k.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-50px;font-size:40px;animation:dus 3s forwards;z-index:999`;
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),3000);
+      },i*80);
+    }
+  };
+
+  const s = document.createElement("style");
+  s.innerHTML = `@keyframes dus{to{transform:translateY(110vh) rotate(720deg);opacity:0}}`;
+  document.head.appendChild(s);
+</script>
+
+</body>
+</html>
